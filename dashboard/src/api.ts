@@ -60,7 +60,7 @@ export interface KBEntry {
 
 class ApiClient {
   private authHeader: string | null = null;
-  private baseUrl: string = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '');
+  private baseUrl: string = (import.meta.env.VITE_API_URL || (import.meta.env.PROD ? 'https://resolvehelm.krishujeniya.workers.dev' : '')).replace(/\/+$/, '');
 
   constructor() {
     const savedUrl = localStorage.getItem('rh_api_url');

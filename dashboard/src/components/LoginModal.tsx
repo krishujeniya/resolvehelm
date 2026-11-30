@@ -104,10 +104,10 @@ export const LoginModal: React.FC<LoginModalProps> = ({ onSuccess }) => {
                   value={apiUrl}
                   onChange={(e) => setApiUrl(e.target.value)}
                   className="w-full px-2.5 py-1.5 border border-slate-300 rounded bg-white text-xs font-mono focus:ring-2 focus:ring-emerald-500 focus:outline-none"
-                  placeholder="https://your-backend.vercel.app"
+                  placeholder="https://resolvehelm.krishujeniya.workers.dev"
                 />
                 <p className="text-[10px] text-slate-500 mt-1">
-                  Enter your Vercel backend deployment URL (e.g. https://xyz.vercel.app).
+                  Enter your backend API URL (e.g. https://resolvehelm.krishujeniya.workers.dev).
                 </p>
               </div>
             )}
