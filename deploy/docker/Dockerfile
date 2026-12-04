@@ -6,10 +6,10 @@
 
 # Stage 1: Frontend Build
 FROM node:22-bookworm-slim AS frontend-builder
-WORKDIR /app/dashboard
-COPY dashboard/package*.json ./
+WORKDIR /app/frontend
+COPY frontend/package*.json ./
 RUN npm ci
-COPY dashboard/ ./
+COPY frontend/ ./
 RUN npm run build
 
 # Stage 2: Production Python Runtime
@@ -36,17 +36,17 @@ RUN groupadd -r appuser && useradd -r -g appuser -d /app -s /sbin/nologin appuse
 WORKDIR /app
 
 # Copy dependency configuration and install packages
-COPY pyproject.toml uv.lock ./
+COPY backend/pyproject.toml backend/uv.lock ./
 RUN uv sync --frozen --no-dev --no-install-project
 
 # Copy application source code
-COPY app/ ./app/
-COPY knowledge_base/ ./knowledge_base/
+COPY backend/app/ ./app/
+COPY backend/knowledge_base/ ./knowledge_base/
 COPY scripts/ ./scripts/
 COPY supabase/ ./supabase/
 
-# Copy compiled frontend assets from Stage 1 into dashboard/dist
-COPY --from=frontend-builder /app/dashboard/dist ./dashboard/dist
+# Copy compiled frontend assets from Stage 1 into frontend/dist
+COPY --from=frontend-builder /app/frontend/dist ./frontend/dist
 
 # Install the application wheel
 RUN uv sync --frozen --no-dev

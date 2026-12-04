@@ -17,6 +17,9 @@ jobs:
   backend-test:
     name: Backend Tests & Quality
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
@@ -55,10 +58,10 @@ jobs:
         with:
           node-version: 22
           cache: "npm"
-          cache-dependency-path: dashboard/package.json
+          cache-dependency-path: frontend/package.json
 
-      - name: Install dashboard dependencies
-        run: npm --prefix dashboard ci
+      - name: Install frontend dependencies
+        run: npm --prefix frontend ci
 
       - name: Typecheck and build frontend
-        run: npm --prefix dashboard run build
+        run: npm --prefix frontend run build
